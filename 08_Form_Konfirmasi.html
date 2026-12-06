@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>08_Form_Konfirmasi — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  
+</head>
+<body>
+  <div class="artboard">
+    <header class="navbar">
+  <div class="container navbar-inner">
+    <a href="03_Beranda.html" class="brand-lockup">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="10" fill="#9E1B32"/>
+  <path d="M20 8L31 13.5V21C31 27.2 26.2 31.8 20 33.5C13.8 31.8 9 27.2 9 21V13.5L20 8Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+  <path d="M15 20.5L18.5 24L25.5 16.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      <div class="brand-text">
+        <span class="brand-name">UNTAG Event Hub</span>
+        <span class="brand-sub">Pendaftaran Kegiatan Ber-SKPI</span>
+      </div>
+    </a>
+    <a href="06_Detail_Acara.html" class="btn btn-tertiary">← Kembali ke Detail Acara</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="form-center-wrap">
+    <!-- Step 1 Done, Step 2 Active -->
+    <nav class="stepper-bar" aria-label="Langkah Pendaftaran">
+      <div class="step-item is-done"><span class="step-circle">✓</span><span class="step-label">Data Peserta</span></div>
+      <div class="step-line is-done"></div>
+      <div class="step-item is-active"><span class="step-circle">2</span><span class="step-label">Konfirmasi Jadwal</span></div>
+      <div class="step-line"></div>
+      <div class="step-item"><span class="step-circle">3</span><span class="step-label">Terbit E-Tiket</span></div>
+    </nav>
+
+    <section class="surface-card" style="box-shadow:var(--elevation-2);">
+      <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+        <span class="type-label" style="color:var(--color-action);">Langkah 2 dari 3</span>
+        <h1 class="type-section-title">Konfirmasi Jadwal &amp; Data Pendaftaran</h1>
+        <p class="type-supporting">Periksa kembali kesesuaian jadwal acara dengan jadwal kuliah Anda sebelum menerbitkan E-Tiket.</p>
+      </div>
+
+      <!-- Ringkasan Kegiatan -->
+      <div style="background:var(--color-bg-subtle); border-radius:var(--radius-md); padding:var(--space-24); display:flex; flex-direction:column; gap:var(--space-12);">
+        <div class="badge-row">
+          <span class="badge badge-success">✓ Terverifikasi 15 Poin SKPI</span>
+          <span class="badge badge-info">Rp 0 (Gratis)</span>
+        </div>
+        <h2 class="type-card-title">Seminar Nasional AI &amp; Masa Depan Software Engineering</h2>
+        <div class="spec-list" style="border-bottom:none; padding-bottom:0;">
+          <div class="spec-row"><span class="spec-label">Jadwal Pelaksanaan</span><span class="spec-value">Minggu, 15 Nov 2026 • 09.00–12.00 WIB</span></div>
+          <div class="spec-row"><span class="spec-label">Lokasi Acara</span><span class="spec-value">Auditorium Graha Widya, Gedung A Lt. 2</span></div>
+          <div class="spec-row"><span class="spec-label">Penyelenggara</span><span class="spec-value">HIMA Teknik Informatika UNTAG Surabaya</span></div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Peserta -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 class="type-card-title">Data Peserta Terdaftar</h2>
+          <a href="07_Form_Data_Peserta.html" class="btn btn-tertiary btn-sm">Ubah Data</a>
+        </div>
+        <div class="spec-list" style="padding:var(--space-12) 0;">
+          <div class="spec-row"><span class="spec-label">Nama Lengkap</span><span class="spec-value">Pinkan Dea Sastri Yuliana</span></div>
+          <div class="spec-row"><span class="spec-label">NBI Mahasiswa</span><span class="spec-value">1462200128</span></div>
+          <div class="spec-row"><span class="spec-label">Program Studi</span><span class="spec-value">S1 Teknik Informatika - FTEIC</span></div>
+          <div class="spec-row"><span class="spec-label">Email Aktif</span><span class="spec-value">pinkan.mhs@untag-sby.ac.id</span></div>
+        </div>
+      </div>
+
+      <!-- Pengingat Otomatis (Insight Modul 2 & 3) -->
+      <label class="check-option" style="background:var(--color-bg-brand-tint); padding:var(--space-16); border-radius:var(--radius-md); border:1px solid var(--color-action-border);">
+        <input type="checkbox" checked />
+        <span><strong>Aktifkan Pengingat Jadwal (H-1 &amp; Perubahan Jadwal)</strong> — Kirim notifikasi otomatis ke email/WhatsApp jika ada pembaruan waktu dari panitia.</span>
+      </label>
+
+      <div class="form-footer-row">
+        <a href="07_Form_Data_Peserta.html" class="btn btn-secondary">← Ubah Data Peserta</a>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--space-4);">
+          <a href="09_Sukses_ETiket.html" class="btn btn-primary">Kirim Pendaftaran &amp; Terbitkan E-Tiket</a>
+          <span class="field-hint">E-Tiket QR langsung terbit tanpa menunggu persetujuan manual.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+  </div>
+  
+<script src="js/app.js"></script>
+</body>
+</html>

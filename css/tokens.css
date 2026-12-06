@@ -1,0 +1,174 @@
+/* ==========================================================================
+   UNTAG EVENT HUB — DESIGN TOKENS (2-TIER: PRIMITIVES & SEMANTICS)
+   Standar: 7 Materi PAP (UNTAG Surabaya) & Rubrik Modul 5 (WCAG 2.2 AA, 8pt)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ========================================================================
+     TIER 1: PRIMITIVES (Nilai Dasar — Dipakai Sebagai Referensi Semantics)
+     ======================================================================== */
+
+  /* 1. Rona Utama: Marun UNTAG (Hue ~349°, 7 Tingkat: Terang Turun + Kepekatan Naik) */
+  --maroon-50:  #FDF2F4;
+  --maroon-100: #FCE4E8;
+  --maroon-200: #F8C4CE;
+  --maroon-400: #C82D49;
+  --maroon-600: #9E1B32; /* Utama — Kontras vs Putih: 7.90:1 (AAA) */
+  --maroon-700: #7E1326; /* Hover — Kontras vs Putih: 10.65:1 (AAA) */
+  --maroon-800: #5E0C1B; /* Pressed — Kontras vs Putih: 13.70:1 (AAA) */
+
+  /* 2. Deret Abu-abu Berona (Tinted Neutrals dari Hue Utama — Tanpa #000000) */
+  --neutral-0:   #FFFFFF;
+  --neutral-50:  #FAF8F8;
+  --neutral-100: #F3EFEF;
+  --neutral-200: #E5DFDF;
+  --neutral-400: #8C7D7F; /* Input Border — Kontras vs Putih: 3.92:1 (AA Non-Teks) */
+  --neutral-500: #6B5E5F; /* Teks Muted — Kontras vs Putih: 6.19:1 (AA) */
+  --neutral-700: #3E3334; /* Teks Sekunder — Kontras vs Putih: 12.15:1 (AAA) */
+  --neutral-900: #1E1718; /* Pengganti Hitam Murni — Kontras: 17.63:1 (AAA) */
+
+  /* 3. Warna Status (4 Status + Versi Muda untuk Latar) */
+  --green-100:  #DCFCE7;
+  --green-700:  #15803D;
+  --green-900:  #14532D; /* Kontras di atas green-100: 8.30:1 (AAA) */
+
+  --amber-100:  #FEF3C7;
+  --amber-700:  #B45309;
+  --amber-900:  #78350F; /* Kontras di atas amber-100: 8.15:1 (AAA) */
+
+  --red-100:    #FEE2E2;
+  --red-600:    #DC2626; /* Error — Hue 0° agar beda dari Marun Utama */
+  --red-900:    #7F1D1D; /* Kontras di atas red-100: 8.20:1 (AAA) */
+
+  --blue-100:   #DBEAFE;
+  --blue-700:   #1D4ED8;
+  --blue-900:   #1E3A8A; /* Kontras di atas blue-100: 8.49:1 (AAA) */
+
+  /* 4. Skala Spasi (Basis 8px + 4px & 12px, Selisih >= 25%) */
+  --space-4:  4px;
+  --space-8:  8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* 5. Skala Tipografi (Modular — Teks Isi 16px, Selaras Basis 4/8) */
+  --font-family-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-lg:   18px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+  --text-3xl:  40px;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* 6. Radius Sudut (Serasi untuk Tombol, Kartu, Input) */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 9999px;
+
+  /* 7. Garis & Opasitas */
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --opacity-disabled: 0.5;
+
+  /* 8. Elevasi 5 Tingkat (Aturan PAP 6: Blur = 2x Offset) */
+  --elevation-1: 0 4px 8px rgba(30, 23, 24, 0.10);
+  --elevation-2: 0 8px 16px rgba(30, 23, 24, 0.12);
+  --elevation-3: 0 12px 24px rgba(30, 23, 24, 0.14);
+  --elevation-4: 0 16px 32px rgba(30, 23, 24, 0.16);
+  --elevation-5: 0 24px 48px rgba(30, 23, 24, 0.22);
+
+
+  /* ========================================================================
+     TIER 2: SEMANTICS (Penamaan Menurut Tugas — Dipakai di Semua Komponen)
+     ======================================================================== */
+
+  /* Permukaan & Latar */
+  --color-bg-page:       var(--neutral-50);
+  --color-bg-surface:    var(--neutral-0);
+  --color-bg-subtle:     var(--neutral-100);
+  --color-bg-brand-tint: var(--maroon-50);
+
+  /* Teks (3 Tingkat Warna Teks — PAP 5) */
+  --color-text-primary:   var(--neutral-900);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted:     var(--neutral-500);
+  --color-text-on-action: var(--neutral-0);
+
+  /* Aksi Utama (Khusus Tombol Primer & Indikator Aktif) */
+  --color-action:         var(--maroon-600);
+  --color-action-hover:   var(--maroon-700);
+  --color-action-pressed: var(--maroon-800);
+  --color-action-tint:    var(--maroon-100);
+  --color-action-border:  var(--maroon-200);
+
+  /* Garis & Fokus */
+  --color-border-subtle:  var(--neutral-200);
+  --color-border-input:   var(--neutral-400);
+  --color-focus-ring:     var(--maroon-600);
+
+  /* Status Semantik (Pasangan Alas + Isi — PAP 4) */
+  --color-success-bg:     var(--green-100);
+  --color-success-text:   var(--green-900);
+  --color-success-icon:   var(--green-700);
+
+  --color-warning-bg:     var(--amber-100);
+  --color-warning-text:   var(--amber-900);
+  --color-warning-icon:   var(--amber-700);
+
+  --color-danger-bg:      var(--red-100);
+  --color-danger-text:    var(--red-900);
+  --color-danger-border:  var(--red-600);
+
+  --color-info-bg:        var(--blue-100);
+  --color-info-text:      var(--blue-900);
+  --color-info-icon:      var(--blue-700);
+
+  /* Token Komponen */
+  --btn-height:     48px;
+  --btn-padding-x:  var(--space-24);
+  --btn-padding-y:  var(--space-12);
+  --btn-radius:     var(--radius-md);
+  --card-padding:   var(--space-24);
+  --card-radius:    var(--radius-lg);
+  --input-height:   48px;
+  --input-radius:   var(--radius-md);
+  --container-max:  1248px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: var(--font-family-sans);
+}

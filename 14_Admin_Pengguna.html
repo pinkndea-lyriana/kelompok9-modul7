@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>14_Admin_Pengguna — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .admin-nav-links { display: flex; gap: 16px; align-items: center; list-style: none; margin: 0; padding: 0; }
+    .admin-nav-links a { text-decoration: none; font-weight: 500; color: #4b5563; padding: 6px 12px; border-radius: 8px; }
+    .admin-nav-links a.active { background: #fee2e2; color: #9E1B32; font-weight: 600; }
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 13px; }
+    .filter-btn.active { border-color: #9E1B32; background: #fef2f2; color: #9E1B32; font-weight: 600; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-box { background: #fff; border-radius: 12px; padding: 24px; max-width: 460px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <div class="artboard">
+    <header class="navbar">
+      <div class="container navbar-inner" style="flex-wrap:wrap; gap:12px;">
+        <div class="brand-lockup">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#9E1B32"/>
+            <path d="M20 8L31 13.5V21C31 27.2 26.2 31.8 20 33.5C13.8 31.8 9 27.2 9 21V13.5L20 8Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+            <path d="M15 20.5L18.5 24L25.5 16.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">UNTAG Event Hub <span class="badge badge-brand">ADMIN PKA</span></span>
+          </div>
+        </div>
+        <ul class="admin-nav-links">
+          <li><a href="13_Admin_Dashboard.html">Dashboard & Persetujuan</a></li>
+          <li><a href="14_Admin_Pengguna.html" class="active">Pengguna & Organisasi</a></li>
+          <li><a href="12_Login_Pengelola.html" style="color:#9E1B32;">Keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container page-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="type-supporting">Panel Admin / Pengguna & Organisasi</span>
+          <h1 class="type-page-title">Manajemen Pengguna & Organisasi</h1>
+          <p class="type-body">Tetapkan hak akses pengurus HIMA/BEM/UKM agar setiap organisasi hanya mengelola kegiatannya sendiri.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-neutral" data-modal-target="modal-tambah-org">+ Tambah Organisasi</button>
+          <button class="btn btn-primary" data-modal-target="modal-ubah-role">+ Tetapkan Penyelenggara</button>
+        </div>
+      </div>
+
+      <!-- Kartu Organisasi -->
+      <div class="org-grid">
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-brand">HI</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h3 class="type-card-title" style="margin-top:12px;">HIMA Teknik Informatika</h3>
+          <p class="type-supporting">2 Acara Aktif • 3 Pengurus</p>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-brand">BF</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h3 class="type-card-title" style="margin-top:12px;">BEM FTEIC UNTAG</h3>
+          <p class="type-supporting">4 Acara Aktif • 4 Pengurus</p>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-brand">UP</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h3 class="type-card-title" style="margin-top:12px;">UKM Penalaran</h3>
+          <p class="type-supporting">2 Acara Aktif • 2 Pengurus</p>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-brand">FT</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h3 class="type-card-title" style="margin-top:12px;">Fakultas Teknik</h3>
+          <p class="type-supporting">3 Acara Aktif • 2 Pengurus</p>
+        </div>
+      </div>
+
+      <!-- Tabel Pengguna -->
+      <div class="surface-card" style="padding:24px; margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Semua Pengguna</button>
+            <button class="filter-btn" data-filter="admin">Admin</button>
+            <button class="filter-btn" data-filter="penyelenggara">Penyelenggara</button>
+            <button class="filter-btn" data-filter="mahasiswa">Mahasiswa</button>
+          </div>
+          <input type="search" class="input-control" placeholder="Cari nama, NBI, atau organisasi..." style="max-width:260px;" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama & Email</th>
+                <th>NBI / ID</th>
+                <th>Role Aktif</th>
+                <th>Organisasi Terkait</th>
+                <th>Status Akun</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="admin">
+                <td><strong>Dr. Hendra Wijaya</strong><br><span class="type-supporting">admin.pka@untag-sby.ac.id</span></td>
+                <td>PKA-001</td>
+                <td><span class="badge badge-brand">Admin</span></td>
+                <td>PKA UNTAG Surabaya</td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td><button class="btn btn-neutral" style="padding:6px 12px; font-size:12px;" onclick="alert('Akun Administrator Utama PKA.')">Detail</button></td>
+              </tr>
+              <tr data-category="penyelenggara">
+                <td><strong>Rania Maharani</strong><br><span class="type-supporting">rania.mhs@untag-sby.ac.id</span></td>
+                <td>1462400112</td>
+                <td><span class="badge badge-warning">Penyelenggara</span></td>
+                <td>HIMA Teknik Informatika</td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-ubah-role" style="padding:6px 12px; font-size:12px;">Ubah Role</button></td>
+              </tr>
+              <tr data-category="penyelenggara">
+                <td><strong>Bagas Adi Putra</strong><br><span class="type-supporting">bagas.mhs@untag-sby.ac.id</span></td>
+                <td>1462400145</td>
+                <td><span class="badge badge-warning">Penyelenggara</span></td>
+                <td>BEM FTEIC UNTAG</td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-ubah-role" style="padding:6px 12px; font-size:12px;">Ubah Role</button></td>
+              </tr>
+              <tr data-category="mahasiswa">
+                <td><strong>Evania Junia Amanda</strong><br><span class="type-supporting">evania.mhs@untag-sby.ac.id</span></td>
+                <td>1462400170</td>
+                <td><span class="badge badge-neutral">Mahasiswa</span></td>
+                <td>—</td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-ubah-role" style="padding:6px 12px; font-size:12px;">Ubah Role</button></td>
+              </tr>
+              <tr data-category="mahasiswa">
+                <td><strong>Pinkan Dea Sastri Yuliana</strong><br><span class="type-supporting">pinkan.mhs@untag-sby.ac.id</span></td>
+                <td>1462400183</td>
+                <td><span class="badge badge-neutral">Mahasiswa</span></td>
+                <td>—</td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-ubah-role" style="padding:6px 12px; font-size:12px;">Ubah Role</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Tambah Organisasi -->
+  <div id="modal-tambah-org" class="modal-overlay">
+    <div class="modal-box">
+      <h3 class="type-card-title">Tambah Organisasi Kampus Baru</h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+        <input type="text" class="input-control" placeholder="Nama Organisasi (Contoh: UKM Robotika)" />
+        <input type="text" class="input-control" placeholder="Kode Singkatan (Contoh: UR)" />
+      </div>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-neutral" data-modal-close>Batal</button>
+        <button class="btn btn-primary" data-modal-close onclick="alert('Organisasi baru berhasil ditambahkan!')">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ubah Role -->
+  <div id="modal-ubah-role" class="modal-overlay">
+    <div class="modal-box">
+      <h3 class="type-card-title">Tetapkan / Ubah Role Pengguna</h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+        <select class="input-control">
+          <option>Mahasiswa</option>
+          <option selected>Penyelenggara (Pengurus HIMA/BEM/UKM)</option>
+          <option>Admin PKA</option>
+        </select>
+        <select class="input-control">
+          <option>HIMA Teknik Informatika</option>
+          <option>BEM FTEIC UNTAG</option>
+          <option>UKM Penalaran</option>
+          <option>Fakultas Teknik</option>
+        </select>
+      </div>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-neutral" data-modal-close>Batal</button>
+        <button class="btn btn-primary" data-modal-close onclick="alert('Hak akses pengguna berhasil diperbarui!')">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>04_Katalog — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  
+</head>
+<body>
+  <div class="artboard">
+    <header class="navbar">
+  <div class="container navbar-inner">
+    <a href="03_Beranda.html" class="brand-lockup">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="10" fill="#9E1B32"/>
+  <path d="M20 8L31 13.5V21C31 27.2 26.2 31.8 20 33.5C13.8 31.8 9 27.2 9 21V13.5L20 8Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+  <path d="M15 20.5L18.5 24L25.5 16.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      <div class="brand-text">
+        <span class="brand-name">UNTAG Event Hub</span>
+        <span class="brand-sub">Portal Kegiatan &amp; Navigasi SKPI</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi Utama">
+      <a href="03_Beranda.html" class="nav-link">Beranda</a>
+<a href="04_Katalog.html" class="nav-link is-active">Katalog Acara</a>
+<a href="10_Riwayat_Tiket.html" class="nav-link">Riwayat Tiket</a>
+<a href="https://simpoint.untag-sby.ac.id" target="_blank" rel="noopener" class="nav-link">Portal SIMPOINT ↗</a>
+    </nav>
+    <div class="nav-actions">
+      <form action="04_Katalog.html" class="nav-search">
+        <svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+        <input type="text" placeholder="Cari seminar, lomba..." aria-label="Cari kegiatan" />
+      </form>
+      <a href="10_Riwayat_Tiket.html" class="user-chip" title="Akun Mahasiswa">
+        <span class="user-avatar">EJ</span>
+        <span class="user-name">Evania J.</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="container page-section">
+  <div style="display:flex; flex-direction:column; gap:var(--space-8);">
+    <h1 class="type-page-title">Katalog Kegiatan Kampus</h1>
+    <p class="type-supporting">Saring berdasarkan status SKPI, kategori, dan bulan pelaksanaan agar tidak bentrok dengan jadwal kuliah.</p>
+  </div>
+
+  <div class="katalog-layout">
+    <!-- Sidebar Filter (Fixed 288px) -->
+    <aside class="filter-sidebar" aria-label="Filter Penyaringan">
+      <h2 class="type-card-title">Filter Penyaringan</h2>
+
+      <div class="filter-group">
+        <span class="filter-group-title">Status SKPI</span>
+        <label class="check-option"><input type="radio" name="skpi" checked /> Hanya Kegiatan Ber-SKPI</label>
+        <label class="check-option"><input type="radio" name="skpi" /> Semua Kegiatan Umum</label>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-group-title">Kategori Kegiatan</span>
+        <label class="check-option"><input type="checkbox" checked /> Seminar Nasional</label>
+        <label class="check-option"><input type="checkbox" checked /> Workshop &amp; Pelatihan</label>
+        <label class="check-option"><input type="checkbox" checked /> Lomba &amp; Kompetisi</label>
+      </div>
+
+      <div class="filter-group">
+        <label for="bulan-filter" class="filter-group-title">Bulan Pelaksanaan</label>
+        <select id="bulan-filter" class="sort-select" style="width:100%; height:44px;">
+          <option selected>November 2026</option>
+          <option>Desember 2026</option>
+          <option>Januari 2027</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="check-option"><input type="checkbox" checked /> Tampilkan yang masih ada kuota</label>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:var(--space-8); padding-top:var(--space-8); border-top:1px solid var(--color-border-subtle);">
+        <a href="05_Katalog_Kosong.html" class="btn btn-primary btn-full">Terapkan Filter</a>
+        <a href="04_Katalog.html" class="btn btn-tertiary btn-full">Atur Ulang Filter</a>
+      </div>
+    </aside>
+
+    <!-- Main Katalog Area -->
+    <section>
+      <div class="katalog-toolbar">
+        <div class="chip-row">
+          <span class="chip is-active">Semua Acara</span>
+          <span class="chip">Seminar</span>
+          <span class="chip">Workshop</span>
+          <span class="chip">Lomba</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-16);">
+          <span class="type-supporting">Menampilkan <strong>4 kegiatan</strong></span>
+          <select class="sort-select" aria-label="Urutkan kegiatan">
+            <option selected>Urutkan: Deadline Terdekat</option>
+            <option>Poin SKPI Tertinggi</option>
+            <option>Tanggal Terbaru</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Event 1 -->
+        <article class="event-card">
+          <div class="event-thumb"><svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="200" fill="#FEF3C7"/>
+  <circle cx="320" cy="170" r="95" fill="#F59E0B" fill-opacity="0.16"/>
+  <rect x="96" y="34" width="116" height="132" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="114" y="56" width="80" height="10" rx="4" fill="#78350F"/>
+  <rect x="114" y="78" width="80" height="6" rx="3" fill="#D97706" fill-opacity="0.45"/>
+  <rect x="114" y="92" width="64" height="6" rx="3" fill="#D97706" fill-opacity="0.45"/>
+  <rect x="114" y="112" width="52" height="18" rx="4" fill="#9E1B32"/>
+  <circle cx="264" cy="96" r="42" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+  <path d="M250 82H278V96C278 103.7 271.7 110 264 110C256.3 110 250 103.7 250 96V82Z" fill="#F59E0B"/>
+  <rect x="260" y="110" width="8" height="10" fill="#B45309"/>
+  <rect x="252" y="118" width="24" height="6" rx="3" fill="#78350F"/>
+</svg></div>
+          <div class="event-body">
+            <div class="badge-row">
+              <span class="badge badge-success">✓ 20 Poin SKPI</span>
+              <span class="badge badge-danger">Tutup 2 Jam Lagi</span>
+            </div>
+            <div class="event-head">
+              <h3 class="type-card-title">Lomba Karya Tulis Ilmiah Nasional</h3>
+              <div class="event-meta">
+                <span class="event-meta-row">UKM Penalaran • Sabtu, 21 Nov 2026</span>
+                <span class="event-meta-row">Batas Daftar: Hari Ini, 12 Nov (23.59 WIB)</span>
+              </div>
+            </div>
+            <div class="event-actions">
+              <a href="06_Detail_Acara.html" class="btn btn-secondary btn-sm">Lihat Detail &amp; Jadwal</a>
+              <button type="button" class="btn-fav">+ Favorit</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 2 -->
+        <article class="event-card">
+          <div class="event-thumb"><svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="200" fill="#1E1718"/>
+  <circle cx="340" cy="40" r="90" fill="#9E1B32" fill-opacity="0.28"/>
+  <circle cx="70" cy="170" r="80" fill="#C82D49" fill-opacity="0.18"/>
+  <g stroke="#F8C4CE" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="110" y1="60" x2="200" y2="100"/><line x1="110" y1="140" x2="200" y2="100"/>
+    <line x1="200" y1="100" x2="290" y2="60"/><line x1="200" y1="100" x2="290" y2="140"/>
+    <line x1="110" y1="60" x2="200" y2="45"/><line x1="200" y1="45" x2="290" y2="60"/>
+    <line x1="110" y1="140" x2="200" y2="155"/><line x1="200" y1="155" x2="290" y2="140"/>
+  </g>
+  <circle cx="200" cy="100" r="24" fill="#9E1B32" stroke="#FCE4E8" stroke-width="2.5"/>
+  <circle cx="110" cy="60" r="9" fill="#FCE4E8"/><circle cx="110" cy="140" r="9" fill="#F8C4CE"/>
+  <circle cx="290" cy="60" r="9" fill="#FCE4E8"/><circle cx="290" cy="140" r="9" fill="#F8C4CE"/>
+  <circle cx="200" cy="45" r="7" fill="#C82D49"/><circle cx="200" cy="155" r="7" fill="#C82D49"/>
+  <text x="200" y="105" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">AI</text>
+</svg></div>
+          <div class="event-body">
+            <div class="badge-row">
+              <span class="badge badge-success">✓ 15 Poin SKPI</span>
+              <span class="badge badge-warning">Sisa 12 Kursi</span>
+            </div>
+            <div class="event-head">
+              <h3 class="type-card-title">Seminar Nasional AI &amp; Masa Depan Software Engineering</h3>
+              <div class="event-meta">
+                <span class="event-meta-row">HIMA Teknik Informatika • Minggu, 15 Nov 2026</span>
+                <span class="event-meta-row">Batas Daftar: 13 Nov 2026 (23.59 WIB)</span>
+              </div>
+            </div>
+            <div class="event-actions">
+              <a href="06_Detail_Acara.html" class="btn btn-secondary btn-sm">Lihat Detail &amp; Jadwal</a>
+              <button type="button" class="btn-fav">+ Favorit</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 3 (Favorit Saved State) -->
+        <article class="event-card">
+          <div class="event-thumb"><svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="200" fill="#FDF2F4"/>
+  <rect x="44" y="28" width="180" height="144" rx="12" fill="#FFFFFF" stroke="#F8C4CE" stroke-width="2"/>
+  <rect x="60" y="46" width="76" height="12" rx="4" fill="#9E1B32"/>
+  <rect x="60" y="68" width="148" height="36" rx="6" fill="#FCE4E8"/>
+  <rect x="60" y="116" width="68" height="40" rx="6" fill="#F3EFEF"/>
+  <rect x="140" y="116" width="68" height="40" rx="6" fill="#F3EFEF"/>
+  <rect x="244" y="42" width="112" height="116" rx="12" fill="#FFFFFF" stroke="#E5DFDF" stroke-width="2"/>
+  <circle cx="272" cy="70" r="14" fill="#9E1B32"/>
+  <rect x="296" y="62" width="44" height="8" rx="4" fill="#3E3334"/>
+  <rect x="296" y="76" width="32" height="6" rx="3" fill="#8C7D7F"/>
+  <rect x="260" y="102" width="80" height="14" rx="4" fill="#DCFCE7"/>
+  <rect x="260" y="126" width="80" height="18" rx="6" fill="#9E1B32"/>
+</svg></div>
+          <div class="event-body">
+            <div class="badge-row">
+              <span class="badge badge-success">✓ 10 Poin SKPI</span>
+              <span class="badge badge-warning">Sisa 20 Kursi</span>
+            </div>
+            <div class="event-head">
+              <h3 class="type-card-title">Workshop UI/UX Design Figma Dasar</h3>
+              <div class="event-meta">
+                <span class="event-meta-row">BEM FTEIC UNTAG • Rabu, 18 Nov 2026</span>
+                <span class="event-meta-row">Batas Daftar: 16 Nov 2026 (23.59 WIB)</span>
+              </div>
+            </div>
+            <div class="event-actions">
+              <a href="06_Detail_Acara.html" class="btn btn-secondary btn-sm">Lihat Detail &amp; Jadwal</a>
+              <button type="button" class="btn-fav is-saved">✓ Tersimpan</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 4 -->
+        <article class="event-card">
+          <div class="event-thumb"><svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="200" fill="#1E3A8A"/>
+  <circle cx="80" cy="40" r="85" fill="#3B82F6" fill-opacity="0.25"/>
+  <circle cx="330" cy="170" r="90" fill="#9E1B32" fill-opacity="0.30"/>
+  <path d="M200 42L252 64V104C252 134 229 156 200 164C171 156 148 134 148 104V64L200 42Z" fill="rgba(255,255,255,0.12)" stroke="#DBEAFE" stroke-width="2.5"/>
+  <rect x="184" y="96" width="32" height="26" rx="5" fill="#FFFFFF"/>
+  <path d="M192 96V88C192 83.6 195.6 80 200 80C204.4 80 208 83.6 208 88V96" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="200" cy="109" r="3.5" fill="#1E3A8A"/>
+</svg></div>
+          <div class="event-body">
+            <div class="badge-row">
+              <span class="badge badge-success">✓ 15 Poin SKPI</span>
+              <span class="badge badge-info">Kuota Tersedia</span>
+            </div>
+            <div class="event-head">
+              <h3 class="type-card-title">Workshop Cyber Security &amp; Cloud Computing</h3>
+              <div class="event-meta">
+                <span class="event-meta-row">Fakultas Teknik • Sabtu, 28 Nov 2026</span>
+                <span class="event-meta-row">Batas Daftar: 25 Nov 2026 (23.59 WIB)</span>
+              </div>
+            </div>
+            <div class="event-actions">
+              <a href="06_Detail_Acara.html" class="btn btn-secondary btn-sm">Lihat Detail &amp; Jadwal</a>
+              <button type="button" class="btn-fav">+ Favorit</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="type-supporting">© 2026 UNTAG Event Hub — Universitas 17 Agustus 1945 Surabaya (Kelompok 9)</span>
+    <div class="footer-links">
+      <a href="03_Beranda.html">Beranda</a>
+      <a href="04_Katalog.html">Katalog Acara</a>
+      <a href="10_Riwayat_Tiket.html">Riwayat Tiket &amp; SKPI</a>
+      <a href="https://simpoint.untag-sby.ac.id" target="_blank" rel="noopener">Portal SIMPOINT ↗</a>
+    </div>
+  </div>
+</footer>
+  </div>
+  <script>
+  document.querySelectorAll('.btn-fav').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const saved = btn.classList.toggle('is-saved');
+      btn.textContent = saved ? '✓ Tersimpan' : '+ Favorit';
+    });
+  });
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

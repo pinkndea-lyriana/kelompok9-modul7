@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>13_Admin_Dashboard — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .admin-nav-links { display: flex; gap: 16px; align-items: center; list-style: none; margin: 0; padding: 0; }
+    .admin-nav-links a { text-decoration: none; font-weight: 500; color: #4b5563; padding: 6px 12px; border-radius: 8px; }
+    .admin-nav-links a.active { background: #fee2e2; color: #9E1B32; font-weight: 600; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 13px; }
+    .filter-btn.active { border-color: #9E1B32; background: #fef2f2; color: #9E1B32; font-weight: 600; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-box { background: #fff; border-radius: 12px; padding: 24px; max-width: 480px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <div class="artboard">
+    <header class="navbar">
+      <div class="container navbar-inner" style="flex-wrap:wrap; gap:12px;">
+        <div class="brand-lockup">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#9E1B32"/>
+            <path d="M20 8L31 13.5V21C31 27.2 26.2 31.8 20 33.5C13.8 31.8 9 27.2 9 21V13.5L20 8Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+            <path d="M15 20.5L18.5 24L25.5 16.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">UNTAG Event Hub <span class="badge badge-brand">ADMIN PKA</span></span>
+          </div>
+        </div>
+
+        <ul class="admin-nav-links">
+          <li><a href="13_Admin_Dashboard.html" class="active">Dashboard & Persetujuan</a></li>
+          <li><a href="14_Admin_Pengguna.html">Pengguna & Organisasi</a></li>
+          <li><a href="12_Login_Pengelola.html" style="color:#9E1B32;">Keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container page-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="type-supporting">Panel Admin / Dashboard & Persetujuan Acara</span>
+          <h1 class="type-page-title">Dashboard & Persetujuan Acara</h1>
+          <p class="type-body">Tinjau pengajuan acara dari pengurus HIMA, BEM, dan UKM sebelum dipublikasikan ke katalog mahasiswa.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-neutral" onclick="alert('Rekap data berhasil diekspor ke CSV!')">Ekspor Rekap CSV</button>
+          <button class="btn btn-primary" data-modal-target="modal-tambah-acara">+ Tambah Acara Resmi</button>
+        </div>
+      </div>
+
+      <!-- Kartu Ringkasan -->
+      <div class="stats-grid">
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span class="type-supporting">Menunggu Persetujuan</span>
+            <span class="badge badge-warning">Perlu Tinjauan</span>
+          </div>
+          <h2 class="type-page-title" style="margin:8px 0 4px;">2</h2>
+          <span class="type-supporting">Pengajuan baru minggu ini</span>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span class="type-supporting">Acara Dipublikasikan</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h2 class="type-page-title" style="margin:8px 0 4px;">14</h2>
+          <span class="type-supporting">Tampil di katalog mahasiswa</span>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span class="type-supporting">Total Peserta Terdaftar</span>
+            <span class="badge badge-brand">Tervalidasi</span>
+          </div>
+          <h2 class="type-page-title" style="margin:8px 0 4px;">1.248</h2>
+          <span class="type-supporting">Lintas 7 Fakultas UNTAG</span>
+        </div>
+        <div class="surface-card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span class="type-supporting">Pengurus Terverifikasi</span>
+            <span class="badge badge-success">Aktif</span>
+          </div>
+          <h2 class="type-page-title" style="margin:8px 0 4px;">34</h2>
+          <span class="type-supporting">Tersebar di 18 organisasi kampus</span>
+        </div>
+      </div>
+
+      <!-- Antrean Persetujuan Acara -->
+      <div class="surface-card" style="padding:24px; margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="type-card-title">Antrean Persetujuan Acara</h2>
+            <p class="type-supporting">Pastikan rincian jadwal, kuota, dan klaim poin SKPI valid sebelum disetujui.</p>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <input type="search" class="input-control" placeholder="Cari pengajuan acara..." style="max-width:220px;" />
+            <div class="filter-group">
+              <button class="filter-btn active" data-filter="all">Semua (4)</button>
+              <button class="filter-btn" data-filter="menunggu">Menunggu (2)</button>
+              <button class="filter-btn" data-filter="disetujui">Disetujui</button>
+              <button class="filter-btn" data-filter="ditolak">Ditolak</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Kegiatan & Penyelenggara</th>
+                <th>Jadwal & Lokasi</th>
+                <th>Klaim SKPI</th>
+                <th>Kuota</th>
+                <th>Status</th>
+                <th>Tindakan Admin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="menunggu">
+                <td><strong>Pelatihan Penulisan Esai Ilmiah</strong><br><span class="type-supporting">UKM Penalaran • Diajukan 12 Nov 2026</span></td>
+                <td>Minggu, 29 Nov 2026<br><span class="type-supporting">Auditorium Graha Widya</span></td>
+                <td><span class="badge badge-success">20 Poin SKPI</span></td>
+                <td>100 Kursi</td>
+                <td><span class="badge badge-warning status-badge">Menunggu</span></td>
+                <td style="display:flex; gap:6px;">
+                  <button class="btn btn-primary btn-approve" style="padding:6px 12px; font-size:12px; background:#15803d;">Setujui</button>
+                  <button class="btn btn-neutral btn-reject" style="padding:6px 12px; font-size:12px; color:#b91c1c;">Tolak</button>
+                  <button class="btn btn-neutral" data-modal-target="modal-detail-acara" style="padding:6px 12px; font-size:12px;">Detail</button>
+                </td>
+              </tr>
+              <tr data-category="menunggu">
+                <td><strong>Pelatihan Git & Kolaborasi Web</strong><br><span class="type-supporting">HIMA Teknik Informatika • Diajukan 12 Nov 2026</span></td>
+                <td>Minggu, 6 Des 2026<br><span class="type-supporting">Lab Komputasi Gedung Q</span></td>
+                <td><span class="badge badge-success">15 Poin SKPI</span></td>
+                <td>60 Kursi</td>
+                <td><span class="badge badge-warning status-badge">Menunggu</span></td>
+                <td style="display:flex; gap:6px;">
+                  <button class="btn btn-primary btn-approve" style="padding:6px 12px; font-size:12px; background:#15803d;">Setujui</button>
+                  <button class="btn btn-neutral btn-reject" style="padding:6px 12px; font-size:12px; color:#b91c1c;">Tolak</button>
+                  <button class="btn btn-neutral" data-modal-target="modal-detail-acara" style="padding:6px 12px; font-size:12px;">Detail</button>
+                </td>
+              </tr>
+              <tr data-category="disetujui">
+                <td><strong>Seminar Nasional AI & Software Eng.</strong><br><span class="type-supporting">HIMA Teknik Informatika</span></td>
+                <td>Minggu, 15 Nov 2026<br><span class="type-supporting">Auditorium Graha Widya</span></td>
+                <td><span class="badge badge-success">15 Poin SKPI</span></td>
+                <td>88 / 100 Kursi</td>
+                <td><span class="badge badge-success status-badge">Disetujui</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-detail-acara" style="padding:6px 12px; font-size:12px;">Detail</button></td>
+              </tr>
+              <tr data-category="ditolak">
+                <td><strong>Lomba E-Sport Kampus</strong><br><span class="type-supporting">UKM Olahraga</span></td>
+                <td>Sabtu, 21 Nov 2026<br><span class="type-supporting">Lapangan Timur</span></td>
+                <td><span class="badge badge-brand">10 Poin SKPI</span></td>
+                <td>120 Kursi</td>
+                <td><span class="badge badge-error status-badge">Ditolak</span></td>
+                <td><button class="btn btn-neutral" data-modal-target="modal-detail-acara" style="padding:6px 12px; font-size:12px;">Detail</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Detail Acara -->
+  <div id="modal-detail-acara" class="modal-overlay">
+    <div class="modal-box">
+      <h3 class="type-card-title">Rincian Proposal Kegiatan</h3>
+      <p class="type-supporting" style="margin-top:8px;">Proposal telah diverifikasi kelengkapan dokumen TOR, rincian anggaran, dan kesesuaian kategori SKPI Kemahasiswaan UNTAG Surabaya.</p>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Acara Resmi -->
+  <div id="modal-tambah-acara" class="modal-overlay">
+    <div class="modal-box">
+      <h3 class="type-card-title">Tambah Acara Resmi Kampus (PKA)</h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+        <input type="text" class="input-control" placeholder="Judul Kegiatan Resmi" />
+        <input type="text" class="input-control" placeholder="Jadwal & Lokasi (Contoh: Senin, 14 Des 2026 • Graha Widya)" />
+        <input type="number" class="input-control" placeholder="Bobot Poin SKPI (Contoh: 20)" />
+      </div>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-neutral" data-modal-close>Batal</button>
+        <button class="btn btn-primary" data-modal-close onclick="alert('Acara resmi PKA berhasil dipublikasikan!')">Publikasikan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

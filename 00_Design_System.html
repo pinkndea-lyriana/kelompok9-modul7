@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>00_Design_System — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+  .ds-wrap { padding: var(--space-48) var(--space-64); display: flex; flex-direction: column; gap: var(--space-48); }
+  .ds-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: var(--space-24); border-bottom: 2px solid var(--color-border-subtle); }
+  .ds-card { background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--card-radius); padding: var(--space-32); display: flex; flex-direction: column; gap: var(--space-24); }
+  .swatch-row { display: flex; gap: var(--space-16); flex-wrap: wrap; }
+  .swatch { width: 148px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+  .swatch-box { height: 64px; }
+  .swatch-meta { padding: var(--space-12); display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-xs); }
+  .ds-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .ds-table th, .ds-table td { text-align: left; padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
+  .ds-table th { background: var(--color-bg-subtle); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+  .space-row { display: flex; align-items: flex-end; gap: var(--space-24); flex-wrap: wrap; }
+  .space-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-size: var(--text-xs); }
+  .elev-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-24); }
+  .elev-box { height: 104px; background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: var(--space-16); display: flex; flex-direction: column; justify-content: space-between; }
+  .comp-row { display: flex; gap: var(--space-16); align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="artboard">
+    <main class="ds-wrap">
+  <header class="ds-header">
+    <div style="display:flex; flex-direction:column; gap:var(--space-8);">
+      <span class="type-label" style="color:var(--color-action);">00_Design_System • UNTAG Event Hub</span>
+      <h1 class="type-display">Design System, Tokens &amp; Audit Aksesibilitas</h1>
+      <p class="type-body">Satu rujukan desain berbasis 2-tier tokens (Primitives &amp; Semantics), kisi 8pt, tipografi modular Plus Jakarta Sans, kontras WCAG 2.2 AA, dan komponen Atomic Design.</p>
+    </div>
+    <span class="badge badge-brand" style="padding: var(--space-8) var(--space-16); font-size: var(--text-sm);">v1.1 • WCAG 2.2 AA Verified</span>
+  </header>
+
+  <!-- 1. SISTEM WARNA & AUDIT KONTRAS -->
+  <section class="ds-card">
+    <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+      <h2 class="type-section-title">1. Sistem Warna 2 Tingkat &amp; Audit Kontras WCAG 2.2 AA</h2>
+      <p class="type-supporting">1 rona utama Marun UNTAG (7 tingkat), 8 tingkat abu-abu berona tanpa #000000 murni, dan 4 warna status beserta versi mudanya.</p>
+    </div>
+
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-50)"></div><div class="swatch-meta"><strong>maroon-50</strong><span>#FDF2F4</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-100)"></div><div class="swatch-meta"><strong>maroon-100</strong><span>#FCE4E8</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-200)"></div><div class="swatch-meta"><strong>maroon-200</strong><span>#F8C4CE</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-400)"></div><div class="swatch-meta"><strong>maroon-400</strong><span>#C82D49</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-600)"></div><div class="swatch-meta"><strong>action (600)</strong><span>#9E1B32</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-700)"></div><div class="swatch-meta"><strong>hover (700)</strong><span>#7E1326</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--maroon-800)"></div><div class="swatch-meta"><strong>pressed (800)</strong><span>#5E0C1B</span></div></div>
+    </div>
+
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-0); border-bottom:1px solid var(--neutral-200)"></div><div class="swatch-meta"><strong>bg-surface</strong><span>#FFFFFF</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-50)"></div><div class="swatch-meta"><strong>bg-page</strong><span>#FAF8F8</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-100)"></div><div class="swatch-meta"><strong>bg-subtle</strong><span>#F3EFEF</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-200)"></div><div class="swatch-meta"><strong>border-subtle</strong><span>#E5DFDF</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-400)"></div><div class="swatch-meta"><strong>border-input</strong><span>#8C7D7F</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-500)"></div><div class="swatch-meta"><strong>text-muted</strong><span>#6B5E5F</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-700)"></div><div class="swatch-meta"><strong>text-secondary</strong><span>#3E3334</span></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:var(--neutral-900)"></div><div class="swatch-meta"><strong>text-primary</strong><span>#1E1718</span></div></div>
+    </div>
+
+    <table class="ds-table">
+      <thead><tr><th>Pasangan Peran Warna (Alas &amp; Isi)</th><th>Kode Hex</th><th>Rasio Kontras</th><th>Syarat WCAG 2.2</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>text-primary</code> / <code>bg-surface</code></td><td>#1E1718 / #FFFFFF</td><td>17,63 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+        <tr><td><code>text-muted</code> / <code>bg-surface</code></td><td>#6B5E5F / #FFFFFF</td><td>6,19 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AA</span></td></tr>
+        <tr><td><code>text-on-action</code> / <code>color-action</code></td><td>#FFFFFF / #9E1B32</td><td>7,90 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+        <tr><td><code>border-input</code> / <code>bg-surface</code></td><td>#8C7D7F / #FFFFFF</td><td>3,92 : 1</td><td>≥ 3,0 : 1 (Non-teks)</td><td><span class="badge badge-success">Lulus AA</span></td></tr>
+        <tr><td><code>success-text</code> / <code>success-bg</code> (Poin SKPI)</td><td>#14532D / #DCFCE7</td><td>8,30 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+        <tr><td><code>warning-text</code> / <code>warning-bg</code> (Sisa Kuota)</td><td>#78350F / #FEF3C7</td><td>8,15 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+        <tr><td><code>danger-text</code> / <code>danger-bg</code> (Error)</td><td>#7F1D1D / #FEE2E2</td><td>8,20 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+        <tr><td><code>info-text</code> / <code>info-bg</code> (Kategori)</td><td>#1E3A8A / #DBEAFE</td><td>8,49 : 1</td><td>≥ 4,5 : 1</td><td><span class="badge badge-success">Lulus AAA</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. TIPOGRAFI -->
+  <section class="ds-card">
+    <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+      <h2 class="type-section-title">2. Skala Tipografi &amp; Peran Tipe (Plus Jakarta Sans)</h2>
+      <p class="type-supporting">1 typeface Google Fonts (4 bobot: 400, 500, 600, 700), teks isi dasar 16px, panjang baris dibatasi 45–75 karakter (max 65ch).</p>
+    </div>
+    <table class="ds-table">
+      <thead><tr><th>Token Peran</th><th>Ukuran</th><th>Line Height</th><th>Bobot</th><th>Contoh Nyata</th></tr></thead>
+      <tbody>
+        <tr><td><code>type-display</code></td><td>40px</td><td>1.15</td><td>700 Bold</td><td><span class="type-display">Temukan Seminar Ber-SKPI</span></td></tr>
+        <tr><td><code>type-page-title</code></td><td>32px</td><td>1.20</td><td>700 Bold</td><td><span class="type-page-title">Katalog Kegiatan Kampus</span></td></tr>
+        <tr><td><code>type-section-title</code></td><td>24px</td><td>1.30</td><td>600 Semibold</td><td><span class="type-section-title">Kegiatan Terdekat Minggu Ini</span></td></tr>
+        <tr><td><code>type-card-title</code></td><td>18px</td><td>1.35</td><td>600 Semibold</td><td><span class="type-card-title">Seminar Nasional AI &amp; Software Engineering</span></td></tr>
+        <tr><td><code>type-body</code></td><td>16px</td><td>1.50</td><td>400 Regular</td><td><span class="type-body">Jadwal kegiatan HIMA, BEM, dan Fakultas UNTAG Surabaya terpusat di satu portal.</span></td></tr>
+        <tr><td><code>type-supporting</code></td><td>14px</td><td>1.50</td><td>400 Regular</td><td><span class="type-supporting">HIMA Teknik Informatika • Minggu, 15 Nov 2026 • Auditorium Graha Widya</span></td></tr>
+        <tr><td><code>type-label</code></td><td>12px</td><td>1.40</td><td>600 Semibold</td><td><span class="type-label">15 POIN SKPI • SISA 12 KURSI</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. SPASI 8PT & ELEVASI 5 TINGKAT -->
+  <section class="ds-card">
+    <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+      <h2 class="type-section-title">3. Skala Spasi 8pt (Internal ≤ External) &amp; Elevasi 5 Tingkat</h2>
+      <p class="type-supporting">4–16px untuk dalam komponen, 24px jembatan kartu, 32–96px antarbagian layar. Grid desktop: 12 kolom, gutter 24px, max-width 1248px.</p>
+    </div>
+    <div class="space-row">
+      <div class="space-item"><div style="width:4px;height:4px;background:var(--color-action);border-radius:2px;"></div><strong>4px</strong><span style="color:var(--color-text-muted)">Komponen</span></div>
+      <div class="space-item"><div style="width:8px;height:8px;background:var(--color-action);border-radius:2px;"></div><strong>8px</strong><span style="color:var(--color-text-muted)">Komponen</span></div>
+      <div class="space-item"><div style="width:12px;height:12px;background:var(--color-action);border-radius:2px;"></div><strong>12px</strong><span style="color:var(--color-text-muted)">Komponen</span></div>
+      <div class="space-item"><div style="width:16px;height:16px;background:var(--color-action);border-radius:2px;"></div><strong>16px</strong><span style="color:var(--color-text-muted)">Komponen</span></div>
+      <div class="space-item"><div style="width:24px;height:24px;background:var(--color-action);border-radius:4px;"></div><strong>24px</strong><span style="color:var(--color-text-muted)">Keduanya</span></div>
+      <div class="space-item"><div style="width:32px;height:32px;background:var(--color-action);border-radius:4px;"></div><strong>32px</strong><span style="color:var(--color-text-muted)">Tata Letak</span></div>
+      <div class="space-item"><div style="width:48px;height:48px;background:var(--color-action);border-radius:4px;"></div><strong>48px</strong><span style="color:var(--color-text-muted)">Tata Letak</span></div>
+      <div class="space-item"><div style="width:64px;height:64px;background:var(--color-action);border-radius:6px;"></div><strong>64px</strong><span style="color:var(--color-text-muted)">Tata Letak</span></div>
+    </div>
+    <div class="elev-row">
+      <div class="elev-box" style="box-shadow:var(--elevation-1);"><strong>Tingkat 1</strong><span class="type-supporting">Tombol (0 4px 8px)</span></div>
+      <div class="elev-box" style="box-shadow:var(--elevation-2);"><strong>Tingkat 2</strong><span class="type-supporting">Kartu (0 8px 16px)</span></div>
+      <div class="elev-box" style="box-shadow:var(--elevation-3);"><strong>Tingkat 3</strong><span class="type-supporting">Dropdown (0 12px 24px)</span></div>
+      <div class="elev-box" style="box-shadow:var(--elevation-4);"><strong>Tingkat 4</strong><span class="type-supporting">Panel Samping</span></div>
+      <div class="elev-box" style="box-shadow:var(--elevation-5);"><strong>Tingkat 5</strong><span class="type-supporting">Modal QR Dialog</span></div>
+    </div>
+  </section>
+
+  <!-- 4. ATOMIC COMPONENTS & 3 INTERACTIVE COMPONENTS -->
+  <section class="ds-card">
+    <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+      <h2 class="type-section-title">4. Komponen Atom &amp; 3 Interactive Components (Syarat Modul 5)</h2>
+      <p class="type-supporting">Tinggi tombol 48px, radius konsisten 8px, label Kata Kerja + Benda, dan seluruh state interaksi (default, hover, focus, pressed, disabled).</p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+      <strong class="type-supporting" style="color:var(--color-text-primary);">Interactive Component #1 — Button (Varian &amp; State)</strong>
+      <div class="comp-row">
+        <button class="btn btn-primary">Daftar Sekarang (Primer)</button>
+        <button class="btn btn-secondary">Lihat Detail &amp; Jadwal (Sekunder)</button>
+        <button class="btn btn-neutral">Masuk dengan Google (Netral)</button>
+        <button class="btn btn-tertiary">Atur Ulang Filter (Tersier)</button>
+      </div>
+      <div class="comp-row">
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary" style="background:var(--color-action-hover);">Hover</button>
+        <button class="btn btn-primary" style="outline:3px solid var(--color-focus-ring); outline-offset:2px;">Focus (WCAG 2.4.7)</button>
+        <button class="btn btn-primary" style="background:var(--color-action-pressed); box-shadow:none;">Pressed</button>
+        <button class="btn" style="background:var(--neutral-200); color:var(--neutral-500); cursor:not-allowed;" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+      <strong class="type-supporting" style="color:var(--color-text-primary);">Interactive Component #2 — Favorit Toggle &amp; Filter Chips</strong>
+      <div class="comp-row">
+        <button class="btn-fav">+ Favorit</button>
+        <button class="btn-fav is-saved">✓ Tersimpan</button>
+        <span class="chip is-active">Semua Acara</span>
+        <span class="chip">Seminar</span>
+        <span class="chip">Workshop</span>
+        <span class="chip">Lomba</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+      <strong class="type-supporting" style="color:var(--color-text-primary);">Interactive Component #3 — Input Field (Default, Focus, Error)</strong>
+      <div class="grid-3">
+        <div class="field-group">
+          <label class="field-label">Nomor Pokok Mahasiswa (NBI) <span class="field-req">*</span></label>
+          <div class="input-wrap"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M6 9H10M6 12H13" stroke-linecap="round"/></svg><input class="input-control" value="Masukkan 10 digit NBI" readonly /></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Nomor Pokok Mahasiswa (NBI) <span class="field-req">*</span></label>
+          <div class="input-wrap is-focused"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M6 9H10M6 12H13" stroke-linecap="round"/></svg><input class="input-control" value="1462400170" readonly /></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Nomor Pokok Mahasiswa (NBI) <span class="field-req">*</span></label>
+          <div class="input-wrap is-error"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M6 9H10M6 12H13" stroke-linecap="round"/></svg><input class="input-control" value="14622001" readonly /></div>
+          <span class="field-error">⚠ NBI harus 10 digit angka. Anda mengetik 8 angka. Tambahkan 2 angka lagi.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CHANGELOG (PAP PERTEMUAN 7) -->
+  <section class="ds-card">
+    <h2 class="type-section-title">5. Changelog &amp; Catatan Keputusan (PAP Pertemuan 7)</h2>
+    <table class="ds-table">
+      <thead><tr><th>Versi</th><th>Perubahan</th><th>Alasan Keputusan</th><th>Layar Terdampak</th></tr></thead>
+      <tbody>
+        <tr><td><strong>v1.0</strong></td><td>Rilis awal Hi-Fi 8 layar Modul 5.</td><td>Penerjemahan wireframe Modul 4 ke tampilan high-fidelity.</td><td>Layar 01–08</td></tr>
+        <tr><td><strong>v1.1</strong></td><td>Perbaikan kontras badge ke AAA, pemisahan warna tombol Google netral, penyeragaman 2 badge kartu, perbaikan bug stepper &amp; fokus ring, serta penambahan layar Empty State, Konfirmasi Step 2, Rekap Poin SKPI, &amp; Modal QR.</td><td>Audit kesesuaian terhadap 7 Materi PAP (WCAG 2.2 AA, Hirarki Visual, Zero Dead-End) dan Rubrik Modul 5.</td><td>Seluruh 11 Layar Hi-Fi</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+  </div>
+  <script>
+  document.querySelectorAll('.btn-fav').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const saved = btn.classList.toggle('is-saved');
+      btn.textContent = saved ? '✓ Tersimpan' : '+ Favorit';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>07_Form_Data_Peserta — UNTAG Event Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  
+</head>
+<body>
+  <div class="artboard">
+    <header class="navbar">
+  <div class="container navbar-inner">
+    <a href="03_Beranda.html" class="brand-lockup">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="10" fill="#9E1B32"/>
+  <path d="M20 8L31 13.5V21C31 27.2 26.2 31.8 20 33.5C13.8 31.8 9 27.2 9 21V13.5L20 8Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+  <path d="M15 20.5L18.5 24L25.5 16.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      <div class="brand-text">
+        <span class="brand-name">UNTAG Event Hub</span>
+        <span class="brand-sub">Pendaftaran Kegiatan Ber-SKPI</span>
+      </div>
+    </a>
+    <a href="06_Detail_Acara.html" class="btn btn-tertiary">← Kembali ke Detail Acara</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="form-center-wrap">
+    <!-- Fixed Stepper: Hanya Step 1 Aktif -->
+    <nav class="stepper-bar" aria-label="Langkah Pendaftaran">
+      <div class="step-item is-active"><span class="step-circle">1</span><span class="step-label">Data Peserta</span></div>
+      <div class="step-line"></div>
+      <div class="step-item"><span class="step-circle">2</span><span class="step-label">Konfirmasi Jadwal</span></div>
+      <div class="step-line"></div>
+      <div class="step-item"><span class="step-circle">3</span><span class="step-label">Terbit E-Tiket</span></div>
+    </nav>
+
+    <section class="surface-card" style="box-shadow:var(--elevation-2);">
+      <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+        <span class="type-label" style="color:var(--color-action);">Langkah 1 dari 3</span>
+        <h1 class="type-section-title">Formulir Data Peserta</h1>
+        <p class="type-supporting">Pastikan Nama Lengkap dan NBI sesuai data akademik untuk pencetakan E-Sertifikat SKPI.</p>
+      </div>
+
+      <form action="08_Form_Konfirmasi.html" style="display:flex; flex-direction:column; gap:var(--space-24);">
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="f-nama" class="field-label">Nama Lengkap Mahasiswa <span class="field-req">*</span></label>
+            <div class="input-wrap"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.2"/><path d="M4 16.5C4.8 13.5 7 12 10 12C13 12 15.2 13.5 16 16.5" stroke-linecap="round"/></svg><input id="f-nama" type="text" class="input-control" value="Pinkan Dea Sastri Yuliana" maxlength="50" required /></div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-nbi" class="field-label">Nomor Pokok Mahasiswa (NBI) <span class="field-req">*</span></label>
+            <div class="input-wrap is-focused"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M6 9H10M6 12H13" stroke-linecap="round"/></svg><input id="f-nbi" type="text" class="input-control" value="1462200128" maxlength="10" required /></div>
+            <span class="field-hint">Wajib 10 digit angka sesuai KTM aktif.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="f-prodi" class="field-label">Program Studi / Fakultas <span class="field-req">*</span></label>
+            <div class="input-wrap"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5L2.5 7.5L10 11.5L17.5 7.5L10 3.5Z"/><path d="M5.5 9.5V14C5.5 15 7.5 16.2 10 16.2C12.5 16.2 14.5 15 14.5 14V9.5"/></svg><input id="f-prodi" type="text" class="input-control" value="S1 Teknik Informatika - FTEIC" required /></div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-email" class="field-label">Email Mahasiswa Aktif <span class="field-req">*</span></label>
+            <div class="input-wrap"><svg class="input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.5 6L10 10.5L16.5 6"/></svg><input id="f-email" type="email" class="input-control" value="pinkan.mhs@untag-sby.ac.id" required /></div>
+          </div>
+        </div>
+
+        <label class="check-option">
+          <input type="checkbox" checked />
+          <span>Saya bersedia hadir tepat waktu mengikuti kegiatan dari awal hingga akhir sebagai syarat penerbitan E-Sertifikat SKPI.</span>
+        </label>
+
+        <div class="form-footer-row">
+          <a href="06_Detail_Acara.html" class="btn btn-secondary">Kembali</a>
+          <button type="submit" class="btn btn-primary">Lanjut ke Konfirmasi →</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+  </div>
+  
+<script src="js/app.js"></script>
+</body>
+</html>
